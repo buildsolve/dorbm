@@ -104,16 +104,6 @@ export default function LoginPage() {
                 ) : 'Sign In'}
               </button>
             </form>
-
-            <div className="mt-5 pt-4" style={{ borderTop: '1px solid #EDEFF0' }}>
-              <p className="text-xs text-[#6A6D70] font-medium mb-2 uppercase tracking-wide">Demo Credentials</p>
-              <div className="space-y-1 text-xs text-[#6A6D70]">
-                <div className="flex justify-between"><span>Admin</span><span className="font-mono text-[#32363A]">admin@cakeerp.com / admin123</span></div>
-                <div className="flex justify-between"><span>Production</span><span className="font-mono text-[#32363A]">production@cakeerp.com / prod123</span></div>
-                <div className="flex justify-between"><span>Inventory</span><span className="font-mono text-[#32363A]">inventory@cakeerp.com / inv123</span></div>
-                <div className="flex justify-between"><span>Kasse</span><span className="font-mono text-[#32363A]">kasse@cakeerp.com / kasse123</span></div>
-              </div>
-            </div>
           </div>
         </div>
       </div>
