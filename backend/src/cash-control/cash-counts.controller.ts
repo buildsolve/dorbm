@@ -44,13 +44,6 @@ export class CashCountsController {
     return this.service.remove(id);
   }
 
-  @UseGuards(RolesGuard)
-  @Roles('ADMIN')
-  @Post(':id/set-historical-totals')
-  setHistoricalTotals(@Param('id') id: string, @Body() dto: any) {
-    return this.service.setHistoricalTotals(id, dto);
-  }
-
   @Post(':id/sign')
   sign(@Param('id') id: string, @Body() dto: any) {
     return this.service.sign(id, dto);
