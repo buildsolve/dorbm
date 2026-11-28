@@ -258,6 +258,27 @@ export class CashCountsService {
     return this.syncLive(count);
   }
 
+  // Temporary migration helper: the live depositsTotal (totalSince, no upper bound) only
+  // behaves correctly when days are signed one at a time in real time. Backfilling many
+  // historical days' deposits at once makes every still-open draft's depositsTotal pull in
+  // deposits from later days too, since none of the intermediate days are signed yet. This
+  // writes the already-correct, independently-verified historical totals directly, bypassing
+  // live recomputation for these specific records.
+  async setHistoricalTotals(id: string, dto: { openingBalance: number; depositsTotal: number; expectedAmount: number; difference: number }) {
+    const count = await this.prisma.cashCount.findUnique({ where: { id } });
+    if (!count) throw new NotFoundException('Cash count not found');
+    return this.prisma.cashCount.update({
+      where: { id },
+      data: {
+        openingBalance: round2(dto.openingBalance),
+        depositsTotal: round2(dto.depositsTotal),
+        expectedAmount: round2(dto.expectedAmount),
+        difference: round2(dto.difference),
+      },
+      include: DETAIL_INCLUDE,
+    });
+  }
+
   async remove(id: string) {
     const count = await this.prisma.cashCount.findUnique({ where: { id } });
     if (!count) throw new NotFoundException('Cash count not found');
