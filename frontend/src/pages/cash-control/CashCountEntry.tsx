@@ -169,8 +169,7 @@ export default function CashCountEntry() {
     onError: (e: any) => toast.error(e?.response?.data?.message || 'Unterschrift fehlgeschlagen'),
   });
 
-  const difference = count ? count.difference : 0;
-  const requiresReason = Math.abs(difference) > 0.0001;
+  const requiresReason = Math.abs(pendingDifference) > 0.0001;
   const isSubmitted = count?.status === 'SUBMITTED';
 
   const handleSign = () => {
@@ -336,16 +335,16 @@ export default function CashCountEntry() {
                 <h3 className="text-sm font-bold text-[#222] mb-3">Kassendifferenz</h3>
                 <div className="space-y-1.5 text-sm text-[#444]">
                   <div className="flex justify-between"><span>Anfangsbestand</span><span>{formatCurrency(count.openingBalance)}</span></div>
-                  <div className="flex justify-between"><span>+ POS-Bareinnahmen</span><span>{formatCurrency(count.posCashSales)}</span></div>
+                  <div className="flex justify-between"><span>+ POS-Bareinnahmen</span><span>{formatCurrency(Number(posCashSales) || 0)}</span></div>
                   <div className="flex justify-between"><span>− Barentnahmen</span><span>{formatCurrency(count.withdrawalsTotal)}</span></div>
                   <div className="flex justify-between"><span>− Einzahlungen</span><span>{formatCurrency(count.depositsTotal)}</span></div>
                   <div className="flex justify-between font-semibold pt-1.5" style={{ borderTop: '1px solid #EBEBEB' }}>
-                    <span>Soll</span><span>{formatCurrency(count.expectedAmount)}</span>
+                    <span>Soll</span><span>{formatCurrency(pendingExpectedAmount)}</span>
                   </div>
-                  <div className="flex justify-between"><span>Ist (Kasse gezählt)</span><span>{formatCurrency(count.countedAmount)}</span></div>
-                  <div className="flex justify-between"><span>+ Münzenrollen</span><span>{formatCurrency(count.coinRollTotal)}</span></div>
-                  <div className="flex justify-between text-base font-bold pt-1.5" style={{ borderTop: '1px solid #EBEBEB', color: Math.abs(difference) < 0.0001 ? '#008A05' : '#E31C5F' }}>
-                    <span>Differenz</span><span>{formatCurrency(difference)}</span>
+                  <div className="flex justify-between"><span>Ist (Kasse gezählt)</span><span>{formatCurrency(countedAmount)}</span></div>
+                  <div className="flex justify-between"><span>+ Münzenrollen</span><span>{formatCurrency(rollTotal)}</span></div>
+                  <div className="flex justify-between text-base font-bold pt-1.5" style={{ borderTop: '1px solid #EBEBEB', color: Math.abs(pendingDifference) < 0.0001 ? '#008A05' : '#E31C5F' }}>
+                    <span>Differenz</span><span>{formatCurrency(pendingDifference)}</span>
                   </div>
                 </div>
                 {requiresReason && (
