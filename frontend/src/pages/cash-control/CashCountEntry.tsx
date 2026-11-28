@@ -18,9 +18,8 @@ const DENOMINATIONS: { value: number; kind: 'COIN' | 'NOTE' }[] = [
 const COIN_DENOMINATIONS = DENOMINATIONS.filter(d => d.kind === 'COIN');
 const NOTE_DENOMINATIONS = DENOMINATIONS.filter(d => d.kind === 'NOTE');
 
-// Standard Bundesbank coin-roll sizes.
+// Standard Bundesbank coin-roll sizes. 1/2/5 ct rolls aren't tracked — not part of the business's paper protocol.
 const ROLL_DENOMINATIONS: { value: number; coinsPerRoll: number }[] = [
-  { value: 0.01, coinsPerRoll: 50 }, { value: 0.02, coinsPerRoll: 50 }, { value: 0.05, coinsPerRoll: 50 },
   { value: 0.10, coinsPerRoll: 40 }, { value: 0.20, coinsPerRoll: 40 }, { value: 0.50, coinsPerRoll: 40 },
   { value: 1, coinsPerRoll: 25 }, { value: 2, coinsPerRoll: 25 },
 ];
