@@ -181,6 +181,36 @@ export default function CashCountEntry() {
     });
   };
 
+  const einzahlungSection = (
+    <div className="bg-white border border-[#EBEBEB] rounded-2xl p-5">
+      <h3 className="text-sm font-bold text-[#222] mb-1 flex items-center gap-2"><Landmark className="w-4 h-4" /> Einzahlung (Bank)</h3>
+      <p className="text-xs text-[#6A6A6A] mb-3">
+        Unabhängig vom Kassensturz — direkt nach dem Abschluss oder auch erst Tage später erfassbar.
+        Wird automatisch vom Anfangsbestand des nächsten Kassensturz abgezogen.
+      </p>
+      <div className="flex gap-2">
+        <input
+          type="number" min={0} step="0.01" placeholder="Betrag"
+          value={depositAmount} onChange={e => setDepositAmount(e.target.value)}
+          className="w-28 border border-[#DDDDDD] rounded-lg px-2 py-1.5 text-sm"
+        />
+        <input
+          type="text" placeholder="Notiz (optional, z.B. Bankreferenz)"
+          value={depositNote} onChange={e => setDepositNote(e.target.value)}
+          className="flex-1 border border-[#DDDDDD] rounded-lg px-2 py-1.5 text-sm"
+        />
+        <button
+          onClick={() => addDepositMutation.mutate()}
+          disabled={!depositAmount || addDepositMutation.isPending}
+          className="px-4 py-1.5 rounded-lg text-sm font-semibold text-white disabled:opacity-40"
+          style={{ background: '#222' }}
+        >
+          Erfassen
+        </button>
+      </div>
+    </div>
+  );
+
   return (
     <div>
       <PageHeader title="Kassensturz" subtitle="Tägliche Kassenführung" />
@@ -216,6 +246,8 @@ export default function CashCountEntry() {
           </button>
         )}
       </div>
+
+      {!count && <div className="mb-5">{einzahlungSection}</div>}
 
       {count && (
         <>
@@ -403,6 +435,8 @@ export default function CashCountEntry() {
             </div>
           )}
 
+          <div className="mb-5">{einzahlungSection}</div>
+
           {!isSubmitted && (
             <div className="bg-white border border-[#EBEBEB] rounded-2xl p-5">
               <h3 className="text-sm font-bold text-[#222] mb-3 flex items-center gap-2"><PenLine className="w-4 h-4" /> Unterschrift</h3>
@@ -521,34 +555,6 @@ export default function CashCountEntry() {
           )}
         </>
       )}
-
-      <div className="bg-white border border-[#EBEBEB] rounded-2xl p-5 mt-5">
-        <h3 className="text-sm font-bold text-[#222] mb-1 flex items-center gap-2"><Landmark className="w-4 h-4" /> Einzahlung (Bank)</h3>
-        <p className="text-xs text-[#6A6A6A] mb-3">
-          Unabhängig vom Kassensturz — direkt nach dem Abschluss oder auch erst Tage später erfassbar.
-          Wird automatisch vom Anfangsbestand des nächsten Kassensturz abgezogen.
-        </p>
-        <div className="flex gap-2">
-          <input
-            type="number" min={0} step="0.01" placeholder="Betrag"
-            value={depositAmount} onChange={e => setDepositAmount(e.target.value)}
-            className="w-28 border border-[#DDDDDD] rounded-lg px-2 py-1.5 text-sm"
-          />
-          <input
-            type="text" placeholder="Notiz (optional, z.B. Bankreferenz)"
-            value={depositNote} onChange={e => setDepositNote(e.target.value)}
-            className="flex-1 border border-[#DDDDDD] rounded-lg px-2 py-1.5 text-sm"
-          />
-          <button
-            onClick={() => addDepositMutation.mutate()}
-            disabled={!depositAmount || addDepositMutation.isPending}
-            className="px-4 py-1.5 rounded-lg text-sm font-semibold text-white disabled:opacity-40"
-            style={{ background: '#222' }}
-          >
-            Erfassen
-          </button>
-        </div>
-      </div>
 
     </div>
   );
